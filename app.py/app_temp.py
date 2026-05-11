@@ -3,11 +3,13 @@ import torch
 import torch.nn as nn
 from torchvision import models, transforms
 from PIL import Image
+from pathlib import Path
 
 # Load the model
 @st.cache_resource
 def load_model():
-    model_path = r"C:\Users\Admin\Downloads\ai_project\models\best_model.pth"
+    repo_root = Path(__file__).resolve().parent.parent
+    model_path = repo_root / "models" / "best_model.pth"
     num_classes = 1  # Based on the notebook
     model = models.efficientnet_v2_s(weights="DEFAULT")
     model.classifier[1] = nn.Linear(model.classifier[1].in_features, num_classes)

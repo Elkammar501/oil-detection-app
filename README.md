@@ -22,17 +22,30 @@ pip install -r requirements.txt
 
 ## Usage
 
-Run the Streamlit app:
+Run the Streamlit app locally:
 ```bash
-streamlit run app.py
+streamlit run app.py/app_temp.py
 ```
 
 The app will open in your browser at `http://localhost:8501`
 
+## Docker image
+
+Build the Docker image from the repository root:
+```bash
+docker build -t oil-detection-app .
+```
+
+Run the container:
+```bash
+docker run --rm -p 8501:8501 oil-detection-app
+```
+
+Then open `http://localhost:8501` in your browser.
+
 ## Model
 
-The model is loaded from:
-`C:\Users\Admin\Downloads\ai_project\models\best_model.pth`
+The model is loaded from the repository `models/best_model.pth` file.
 
 ## Deployment
 
